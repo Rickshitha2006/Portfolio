@@ -1,1256 +1,248 @@
-<html lang="en" class="scroll-smooth">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rickshitha Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#0ea5e9',
-                        secondary: '#7e22ce',
-                        dark: '#0a0f1c', /* Slightly deeper dark for better contrast */
-                        darker: '#05080f',
-                        glass: 'rgba(17, 25, 40, 0.7)',
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                }
-            }
-        }
-    </script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0a0f1c;
-            color: #e2e8f0;
-            overflow-x: hidden;
-        }
-        
-        .gradient-text {
-            background: linear-gradient(135deg, #0ea5e9 0%, #7e22ce 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        
-        /* Reliable background glows that don't rely on CSS blur filters */
-        .bg-glow-primary {
-            background: radial-gradient(circle at center, rgba(14, 165, 233, 0.15) 0%, rgba(10, 15, 28, 0) 70%);
-        }
-        
-        .bg-glow-secondary {
-            background: radial-gradient(circle at center, rgba(126, 34, 206, 0.15) 0%, rgba(10, 15, 28, 0) 70%);
-        }
-
-        /* Refined Premium Glassmorphism */
-        .glass-panel {
-            background: rgba(30, 41, 59, 0.3);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .glass-panel:hover {
-            background: rgba(30, 41, 59, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-        }
-        
-        .card-hover {
-            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
-        }
-        
-        .card-hover:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(14, 165, 233, 0.1);
-        }
-        
-        .nav-link {
-            position: relative;
-            color: #94a3b8;
-            transition: color 0.3s ease;
-        }
-        
-        .nav-link:hover, .nav-link.active {
-            color: #fff;
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -4px;
-            left: 0;
-            background: linear-gradient(90deg, #0ea5e9, #7e22ce);
-            transition: width 0.3s ease;
-            border-radius: 2px;
-        }
-        
-        .nav-link:hover::after, .active::after {
-            width: 100%;
-        }
-        
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            left: -8px;
-            top: 0;
-            background: #0ea5e9;
-            box-shadow: 0 0 15px rgba(14, 165, 233, 0.6);
-            z-index: 10;
-        }
-        
-        .skill-progress {
-            height: 100%;
-            border-radius: 4px;
-            background: linear-gradient(90deg, #0ea5e9, #7e22ce);
-            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        .contact-input {
-            background-color: rgba(15, 23, 42, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: #fff;
-            transition: all 0.3s ease;
-        }
-        
-        .contact-input:focus {
-            border-color: #0ea5e9;
-            background-color: rgba(15, 23, 42, 0.8);
-            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
-            outline: none;
-        }
-        
-        .btn-primary {
-            background: linear-gradient(135deg, #0ea5e9 0%, #7e22ce 100%);
-            transition: all 0.3s ease;
-            border: none;
-            color: white;
-            position: relative;
-            z-index: 1;
-            overflow: hidden;
-        }
-        
-        .btn-primary::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(135deg, #7e22ce 0%, #0ea5e9 100%);
-            z-index: -1;
-            transition: opacity 0.3s ease;
-            opacity: 0;
-        }
-
-        .btn-primary:hover::before {
-            opacity: 1;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(126, 34, 206, 0.4);
-        }
-        
-        .social-icon {
-            transition: all 0.3s ease;
-        }
-        
-        .social-icon:hover {
-            transform: translateY(-4px);
-        }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
-        }
-        
-        .floating {
-            animation: float 5s ease-in-out infinite;
-        }
-
-        /* Subtle grid background */
-        .bg-grid {
-            background-size: 40px 40px;
-            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rickshitha Web Studio | Freelance Web Developer</title>
+<meta name="description" content="Professional website development, website redesign and responsive landing page creation by Rickshitha, freelance web developer from Tamil Nadu, India.">
+<link rel="canonical" href="https://rickshitha2006.github.io/Portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rickshitha Web Studio | Freelance Web Developer">
+<meta property="og:description" content="Creative Websites. Meaningful Digital Experiences.">
+<meta property="og:url" content="https://rickshitha2006.github.io/Portfolio/">
+<meta property="og:image" content="https://rickshitha2006.github.io/Portfolio/Images/Rickshitha.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23174C3C'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='serif'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
-<body class="bg-dark text-slate-200">
+<body>
+<div id="loader" aria-hidden="true"><span>R.</span></div>
+<div id="progress"></div>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- Loader -->
-<div id="loader" class="fixed inset-0 bg-darker flex items-center justify-center z-50 transition-opacity duration-500">
-    <div class="w-16 h-16 border-4 border-slate-700 border-t-primary rounded-full animate-spin"></div>
-</div>
-
-    <!-- Navigation -->
-    <nav class="fixed w-full bg-darker/80 backdrop-blur-lg z-50 border-b border-slate-800/50">
-        <div class="container mx-auto px-6 py-4">
-            <div class="flex justify-between items-center">
-                <a href="#" class="text-2xl font-bold tracking-tight text-white"><span class="text-primary">R</span>ickshitha.</a>
-                
-                <!-- Mobile menu button -->
-                <div class="md:hidden">
-                    <button id="menu-toggle" class="text-slate-200 hover:text-primary focus:outline-none transition-colors">
-                        <i class="fas fa-bars text-2xl"></i>
-                    </button>
-                </div>
-                
-                <!-- Desktop Menu -->
-                <div class="hidden md:flex space-x-8 font-medium text-sm tracking-wide">
-                    <a href="#home" class="nav-link active">Home</a>
-                    <a href="#about" class="nav-link">About</a>
-                    <a href="#experience" class="nav-link">Experience</a>
-                    <a href="#skills" class="nav-link">Skills</a>
-                    <a href="#projects" class="nav-link">Projects</a>
-                    <a href="#certifications" class="nav-link">Certifications</a>
-                    <a href="#services" class="nav-link">Services</a>
-                    <a href="#contact" class="nav-link">Contact</a>
-                </div>
-            </div>
-            
-            <!-- Mobile Menu -->
-            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 text-center bg-darker/95 rounded-xl border border-slate-800 shadow-2xl absolute left-4 right-4">
-                <a href="#home" class="block py-3 nav-link active">Home</a>
-                <a href="#about" class="block py-3 nav-link">About</a>
-                <a href="#experience" class="block py-3 nav-link">Experience</a>
-                <a href="#skills" class="block py-3 nav-link">Skills</a>
-                <a href="#projects" class="block py-3 nav-link">Projects</a>
-                <a href="#certifications" class="block py-3 nav-link">Certifications</a>
-                <a href="#services" class="block py-3 nav-link">Services</a>
-                <a href="#contact" class="block py-3 nav-link">Contact</a>
-            </div>
-        </div>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#home" class="brand">RICKSHITHA.<small>WEB STUDIO</small></a>
+    <nav aria-label="Main" id="menu">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
     </nav>
-    
-    <!-- Hero Section -->
-    <section id="home" class="min-h-screen flex items-center pt-20 relative bg-grid">
-        <!-- Smooth Radial Background Glows -->
-        <div class="absolute top-0 left-0 w-full md:w-1/2 h-full bg-glow-primary pointer-events-none"></div>
-        <div class="absolute bottom-0 right-0 w-full md:w-1/2 h-full bg-glow-secondary pointer-events-none"></div>
-
-        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between relative z-10">
-            <div class="md:w-1/2 mb-12 md:mb-0">
-                <div class="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-semibold mb-6 backdrop-blur-md">
-                    <i class="fas fa-sparkles mr-2"></i>Fresher Open to Opportunities
-                </div>
-                <h1 class="text-5xl md:text-7xl font-bold mb-4 tracking-tight text-white">Hi, I'm <br><span class="gradient-text">Rickshitha</span></h1>
-                <h2 class="text-xl md:text-2xl font-medium mb-6 text-slate-400">
-                    Student & Frontend Developer
-                </h2>
-                <p class="text-lg mb-8 text-slate-400 max-w-lg leading-relaxed">
-                    I build exceptional digital experiences that are fast, accessible, and visually appealing. 
-                    Let's create something amazing together.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="#contact" class="px-8 py-3.5 rounded-full btn-primary font-medium text-sm tracking-wide">Hire Me</a>
-                    <a href="#projects" class="px-8 py-3.5 rounded-full border border-slate-600 text-slate-300 font-medium hover:bg-slate-800 hover:text-white transition-all text-sm tracking-wide">View Work</a>
-                    <a href="Resume.pdf" download class="px-8 py-3.5 rounded-full glass-panel font-medium inline-flex items-center text-sm tracking-wide hover:text-primary transition-colors">
-                        Resume <i class="fas fa-download ml-2 text-primary"></i>
-                    </a>
-               </div>
-                <div class="flex mt-10 space-x-5">
-                    <a href="https://github.com/Rickshitha2006" target="_blank" class="social-icon w-12 h-12 flex items-center justify-center rounded-full glass-panel text-slate-300 hover:text-white hover:border-primary">
-                        <i class="fab fa-github text-xl"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/rickshithaanandakumar" target="_blank" class="social-icon w-12 h-12 flex items-center justify-center rounded-full glass-panel text-slate-300 hover:text-white hover:border-blue-500">
-                        <i class="fab fa-linkedin-in text-xl"></i>
-                    </a>
-                </div>
-            </div>
-            
-            <div class="md:w-1/2 flex justify-center">
-                <div class="relative w-72 h-72 md:w-80 md:h-80 lg:w-[420px] lg:h-[420px]">
-                    <div class="absolute inset-0 rounded-full border border-primary/20 bg-primary/5 animate-pulse"></div>
-                    <img src="Images/Rickshitha.jpg" alt="Profile" class="relative w-full h-full object-cover rounded-full border-2 border-slate-700 shadow-[0_0_50px_rgba(14,165,233,0.2)] floating">
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- About Section -->
-    <section id="about" class="py-24 bg-dark relative">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">About <span class="gradient-text">Me</span></h2>
-                <div class="w-16 h-1 bg-primary mx-auto rounded-full"></div>
-            </div>
-            
-            <div class="flex flex-col md:flex-row items-center gap-16">
-                <div class="md:w-1/3 flex justify-center">
-                    <div class="relative w-64 h-64 md:w-80 md:h-80">
-                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary to-secondary opacity-20 transform -rotate-6"></div>
-                        <img src="Images/rickshitha1.jpg" alt="About" class="relative w-full h-full object-cover rounded-2xl border border-slate-700 shadow-2xl">
-                    </div>
-                </div>
-                
-                <div class="md:w-2/3">
-                  <h3 class="text-2xl font-bold mb-6 text-white">Who Am I?</h3>
-                        <p class="text-slate-400 mb-6 leading-relaxed text-lg">
-                            I'm <b class="text-white">Rickshitha</b>, a passionate and dedicated Computer Science student pursuing 
-                            <b class="text-white">B.Sc CS with Artificial Intelligence</b>. I am highly enthusiastic about technology, 
-                            web development, AI, and building creative digital solutions.
-                        </p>
-
-                        <p class="text-slate-400 mb-8 leading-relaxed text-lg">
-                            As a <b class="text-white">fresher open to opportunities</b>, my goal is to grow as a developer, create meaningful projects, and build an impactful career 
-                            in the field of technology. I'm always curious, disciplined, and excited to bring new ideas to life.
-                        </p>
-                        
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10 glass-panel p-8 rounded-2xl">
-                        <div class="space-y-4">
-                            <p class="text-slate-400"><span class="font-semibold text-white block text-sm uppercase tracking-wider mb-1">Name</span> Rickshitha A</p>
-                            <p class="text-slate-400"><span class="font-semibold text-white block text-sm uppercase tracking-wider mb-1">Email</span> rickshithaanandakumar@gmail.com</p>
-                            <p class="text-slate-400"><span class="font-semibold text-white block text-sm uppercase tracking-wider mb-1">Phone</span> +91 9094563354</p>
-                        </div>
-                        <div class="space-y-4">
-                            <p class="text-slate-400"><span class="font-semibold text-white block text-sm uppercase tracking-wider mb-1">Age</span> 19 Years</p>
-                            <p class="text-slate-400"><span class="font-semibold text-white block text-sm uppercase tracking-wider mb-1">Location</span> Chengalpattu, Tamilnadu</p>
-                            <p class="text-slate-400"><span class="font-semibold text-white block text-sm uppercase tracking-wider mb-1">Availability</span> Open to Work</p>
-                        </div>
-                    </div>
-                    
-                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=rickshithaanandakumar@gmail.com" 
-                       target="_blank" 
-                       class="px-8 py-3.5 rounded-full btn-primary font-medium inline-flex items-center text-sm tracking-wide">
-                       Contact Me <i class="fas fa-paper-plane ml-2"></i>
-                    </a>
-                </div>
-            </div>
-            
-            <!-- Education Timeline -->
-            <div class="mt-32">
-                <h3 class="text-2xl font-bold mb-16 text-center text-white">My <span class="gradient-text">Education</span></h3>
-
-                <div class="relative max-w-4xl mx-auto">
-                    <!-- Vertical Line -->
-                    <div class="absolute left-[20px] md:left-1/2 h-full w-0.5 bg-gradient-to-b from-primary via-secondary to-transparent md:transform md:-translate-x-1/2"></div>
-
-                    <!-- B.Sc CS + AI -->
-                    <div class="mb-12 flex flex-col md:flex-row justify-between items-start md:items-center w-full timeline-item group relative">
-                        <div class="hidden md:block order-1 w-5/12 text-right pr-8">
-                            <span class="text-primary font-bold tracking-wider text-sm bg-primary/10 px-3 py-1 rounded-full border border-primary/20">2024 - Present</span>
-                        </div>
-                        <!-- Mobile Date -->
-                        <span class="md:hidden text-primary font-bold tracking-wider text-sm bg-primary/10 px-3 py-1 rounded-full border border-primary/20 mb-4 ml-12">2024 - Present</span>
-                        
-                        <div class="order-1 w-full md:w-5/12 pl-12 md:pl-0">
-                            <div class="p-6 glass-panel rounded-2xl shadow-lg border border-slate-700/50 group-hover:border-primary/50 transition-colors relative">
-                                <h4 class="text-xl font-bold mb-2 text-white">B.Sc Computer Science with AI</h4>
-                                <p class="text-sm text-primary mb-3 font-medium">Shrimathi Devkunvar Nanalal Bhatt Vaishnav College</p>
-                                <p class="text-slate-400 text-sm leading-relaxed">Pursuing B.Sc CS with Artificial Intelligence through FacePrep Campus.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- HSC -->
-                    <div class="mb-12 flex flex-col md:flex-row justify-between items-start md:items-center w-full timeline-item group relative">
-                        <div class="order-1 w-full md:w-5/12 pl-12 md:pl-0 md:pr-8">
-                            <!-- Mobile Date -->
-                            <span class="md:hidden text-secondary font-bold tracking-wider text-sm bg-secondary/10 px-3 py-1 rounded-full border border-secondary/20 mb-4 inline-block">2023 - 2024</span>
-                            <div class="p-6 glass-panel rounded-2xl shadow-lg border border-slate-700/50 group-hover:border-secondary/50 transition-colors md:text-right">
-                                <h4 class="text-xl font-bold mb-2 text-white">HSC – Computer Science</h4>
-                                <p class="text-sm text-secondary mb-3 font-medium">Sivananda Saraswathi Matric HR Sec School</p>
-                                <p class="text-slate-400 text-sm leading-relaxed">Scored <b class="text-white">85.33%</b> in Higher Secondary (Computer Science with Maths).</p>
-                            </div>
-                        </div>
-                        <div class="hidden md:block order-1 w-5/12 pl-8">
-                            <span class="text-secondary font-bold tracking-wider text-sm bg-secondary/10 px-3 py-1 rounded-full border border-secondary/20">2023 - 2024</span>
-                        </div>
-                    </div>
-
-                    <!-- SSLC -->
-                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center w-full timeline-item group relative">
-                        <div class="hidden md:block order-1 w-5/12 text-right pr-8">
-                            <span class="text-primary font-bold tracking-wider text-sm bg-primary/10 px-3 py-1 rounded-full border border-primary/20">2021 - 2022</span>
-                        </div>
-                        <!-- Mobile Date -->
-                        <span class="md:hidden text-primary font-bold tracking-wider text-sm bg-primary/10 px-3 py-1 rounded-full border border-primary/20 mb-4 ml-12">2021 - 2022</span>
-                        
-                        <div class="order-1 w-full md:w-5/12 pl-12 md:pl-0">
-                            <div class="p-6 glass-panel rounded-2xl shadow-lg border border-slate-700/50 group-hover:border-primary/50 transition-colors">
-                                <h4 class="text-xl font-bold mb-2 text-white">SSLC</h4>
-                                <p class="text-sm text-primary mb-3 font-medium">Sivananda Saraswathi Matric HR Sec School</p>
-                                <p class="text-slate-400 text-sm leading-relaxed">Scored <b class="text-white">83%</b> in SSLC from Sivananda Saraswathi Matriculation Higher Secondary School.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Experience Section -->
-    <section id="experience" class="py-24 bg-darker relative">
-        <div class="absolute top-0 right-0 w-full h-full bg-glow-secondary pointer-events-none opacity-50"></div>
-        <div class="container mx-auto px-6 relative z-10">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">
-                    My <span class="gradient-text">Experience</span>
-                </h2>
-                <div class="w-16 h-1 bg-secondary mx-auto rounded-full"></div>
-            </div>
-
-            <div class="max-w-4xl mx-auto space-y-8">
-                
-                <!-- Infosys Springboard -->
-                <div class="glass-panel rounded-2xl p-8 card-hover border-l-4 border-l-primary">
-                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-6">
-                        <div>
-                            <h3 class="text-2xl font-bold text-white mb-2">Data Visualization Intern</h3>
-                            <p class="text-slate-300 font-medium flex items-center">
-                                <i class="fas fa-building text-primary mr-2"></i> Infosys Springboard Virtual Internship 7.0
-                            </p>
-                        </div>
-                        <div class="mt-4 md:mt-0">
-                            <span class="px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-semibold inline-block">
-                                Present (8 Weeks)
-                            </span>
-                        </div>
-                    </div>
-                    <div class="flex items-center text-slate-400 mb-6 text-sm">
-                        <i class="fas fa-globe-asia mr-2"></i> Remote / Virtual
-                    </div>
-                    <p class="text-slate-400 leading-relaxed">
-                        Currently undergoing an 8-week virtual internship program focusing on Data Visualization. Working with modern data tools to analyze, interpret, and present complex datasets interactively.
-                    </p>
-                </div>
-
-                <!-- InAmigos Foundation -->
-                <div class="glass-panel rounded-2xl p-8 card-hover border-l-4 border-l-secondary">
-                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-6">
-                        <div>
-                            <h3 class="text-2xl font-bold text-white mb-2">AI Web Development Intern</h3>
-                            <p class="text-slate-300 font-medium flex items-center">
-                                <i class="fas fa-building text-secondary mr-2"></i> InAmigos Foundation
-                            </p>
-                        </div>
-                        <div class="mt-4 md:mt-0">
-                            <span class="px-4 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-sm font-medium inline-block">
-                                2026
-                            </span>
-                        </div>
-                    </div>
-                    <div class="flex items-center text-slate-400 mb-6 text-sm">
-                        <i class="fas fa-globe-asia mr-2"></i> Remote
-                    </div>
-                    <p class="text-slate-400 leading-relaxed">
-                        Completed an AI Web Development internship focusing on integrating artificial intelligence technologies into web-based platforms, optimizing user experiences, and building intelligent web applications.
-                    </p>
-                </div>
-
-                <!-- Codeship Private Limited -->
-                <div class="glass-panel rounded-2xl p-8 card-hover border-l-4 border-l-primary">
-                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-6">
-                        <div>
-                            <h3 class="text-2xl font-bold text-white mb-2">Frontend Developer Intern</h3>
-                            <p class="text-slate-300 font-medium flex items-center">
-                                <i class="fas fa-building text-primary mr-2"></i> Codeship Private Limited
-                            </p>
-                        </div>
-                        <div class="mt-4 md:mt-0">
-                            <span class="px-4 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-sm font-medium inline-block">
-                                May 2026 – June 2026
-                            </span>
-                        </div>
-                    </div>
-                    <div class="flex items-center text-slate-400 mb-6 text-sm">
-                        <i class="fas fa-map-marker-alt mr-2"></i> West Mambalam, Chennai
-                    </div>
-                    <p class="text-slate-400 leading-relaxed">
-                        Worked as a Frontend Developer Intern, contributing to website development, responsive UI design, testing, and frontend improvements using HTML, CSS, Bootstrap, and JavaScript.
-                    </p>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="py-24 bg-dark relative bg-grid">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">My <span class="gradient-text">Skills</span></h2>
-                <div class="w-16 h-1 bg-primary mx-auto rounded-full"></div>
-            </div>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-                <!-- Technical Skills -->
-                <div class="glass-panel p-8 md:p-10 rounded-3xl">
-                    <h3 class="text-2xl font-bold mb-8 text-white flex items-center"><i class="fas fa-code text-primary mr-3 bg-primary/10 p-2 rounded-lg"></i> Technical Skills</h3>
-
-                    <div class="space-y-6">
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="font-medium text-slate-300">HTML / CSS</span>
-                                <span class="text-primary font-bold">95%</span>
-                            </div>
-                            <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
-                                <div class="skill-progress bg-primary" style="width: 95%"></div>
-                            </div>
-                        </div>
-
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="font-medium text-slate-300">JavaScript</span>
-                                <span class="text-secondary font-bold">90%</span>
-                            </div>
-                            <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
-                                <div class="skill-progress" style="width: 90%"></div>
-                            </div>
-                        </div>
-
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="font-medium text-slate-300">Python</span>
-                                <span class="text-primary font-bold">85%</span>
-                            </div>
-                            <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
-                                <div class="skill-progress bg-primary" style="width: 85%"></div>
-                            </div>
-                        </div>
-
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="font-medium text-slate-300">Java</span>
-                                <span class="text-secondary font-bold">70%</span>
-                            </div>
-                            <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
-                                <div class="skill-progress" style="width: 70%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Professional Skills -->
-                <div class="glass-panel p-8 md:p-10 rounded-3xl">
-                    <h3 class="text-2xl font-bold mb-8 text-white flex items-center"><i class="fas fa-briefcase text-secondary mr-3 bg-secondary/10 p-2 rounded-lg"></i> Professional Skills</h3>
-
-                    <div class="space-y-6">
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="font-medium text-slate-300">Communication</span>
-                                <span class="text-primary font-bold">90%</span>
-                            </div>
-                            <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
-                                <div class="skill-progress bg-primary" style="width: 90%"></div>
-                            </div>
-                        </div>
-
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="font-medium text-slate-300">Teamwork</span>
-                                <span class="text-secondary font-bold">85%</span>
-                            </div>
-                            <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
-                                <div class="skill-progress" style="width: 85%"></div>
-                            </div>
-                        </div>
-
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="font-medium text-slate-300">Problem Solving</span>
-                                <span class="text-primary font-bold">95%</span>
-                            </div>
-                            <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
-                                <div class="skill-progress bg-primary" style="width: 95%"></div>
-                            </div>
-                        </div>
-
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="font-medium text-slate-300">Creativity</span>
-                                <span class="text-secondary font-bold">75%</span>
-                            </div>
-                            <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
-                                <div class="skill-progress" style="width: 75%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tools & Technologies -->
-            <div class="mt-24 max-w-6xl mx-auto">
-                <h3 class="text-2xl font-bold mb-12 text-center text-white">
-                    Tools &amp; <span class="gradient-text">Technologies</span>
-                </h3>
-
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-                    <div class="flex flex-col items-center p-6 glass-panel rounded-2xl card-hover text-center">
-                        <div class="w-16 h-16 rounded-full bg-slate-800/50 flex items-center justify-center mb-4 border border-slate-700">
-                            <i class="fab fa-html5 text-3xl text-orange-500 drop-shadow-[0_0_8px_rgba(249,115,22,0.4)]"></i>
-                        </div>
-                        <span class="font-medium text-sm text-slate-300">HTML5</span>
-                    </div>
-
-                    <div class="flex flex-col items-center p-6 glass-panel rounded-2xl card-hover text-center">
-                        <div class="w-16 h-16 rounded-full bg-slate-800/50 flex items-center justify-center mb-4 border border-slate-700">
-                            <i class="fab fa-css3-alt text-3xl text-blue-500 drop-shadow-[0_0_8px_rgba(59,130,246,0.4)]"></i>
-                        </div>
-                        <span class="font-medium text-sm text-slate-300">CSS3</span>
-                    </div>
-
-                    <div class="flex flex-col items-center p-6 glass-panel rounded-2xl card-hover text-center">
-                        <div class="w-16 h-16 rounded-full bg-slate-800/50 flex items-center justify-center mb-4 border border-slate-700">
-                            <i class="fab fa-js text-3xl text-yellow-400 drop-shadow-[0_0_8px_rgba(250,204,33,0.4)]"></i>
-                        </div>
-                        <span class="font-medium text-sm text-slate-300">JavaScript</span>
-                    </div>
-
-                    <div class="flex flex-col items-center p-6 glass-panel rounded-2xl card-hover text-center">
-                        <div class="w-16 h-16 rounded-full bg-slate-800/50 flex items-center justify-center mb-4 border border-slate-700">
-                            <i class="fas fa-bold text-3xl text-purple-500 drop-shadow-[0_0_8px_rgba(168,85,247,0.4)]"></i>
-                        </div>
-                        <span class="font-medium text-sm text-slate-300">Bootstrap</span>
-                    </div>
-
-                    <div class="flex flex-col items-center p-6 glass-panel rounded-2xl card-hover text-center">
-                        <div class="w-16 h-16 rounded-full bg-slate-800/50 flex items-center justify-center mb-4 border border-slate-700">
-                            <i class="fab fa-python text-3xl text-green-400 drop-shadow-[0_0_8px_rgba(74,222,128,0.4)]"></i>
-                        </div>
-                        <span class="font-medium text-sm text-slate-300">Python</span>
-                    </div>
-
-                    <div class="flex flex-col items-center p-6 glass-panel rounded-2xl card-hover text-center">
-                        <div class="w-16 h-16 rounded-full bg-slate-800/50 flex items-center justify-center mb-4 border border-slate-700">
-                            <i class="fab fa-java text-3xl text-red-500 drop-shadow-[0_0_8px_rgba(239,68,68,0.4)]"></i>
-                        </div>
-                        <span class="font-medium text-sm text-slate-300">Java</span>
-                    </div>
-
-                    <div class="flex flex-col items-center p-6 glass-panel rounded-2xl card-hover text-center">
-                        <div class="w-16 h-16 rounded-full bg-slate-800/50 flex items-center justify-center mb-4 border border-slate-700">
-                            <i class="fas fa-database text-3xl text-blue-300 drop-shadow-[0_0_8px_rgba(147,197,253,0.4)]"></i>
-                        </div>
-                        <span class="font-medium text-sm text-slate-300">SQL</span>
-                    </div>
-                    
-                    <div class="flex flex-col items-center p-6 glass-panel rounded-2xl card-hover text-center">
-                        <div class="w-16 h-16 rounded-full bg-slate-800/50 flex items-center justify-center mb-4 border border-slate-700">
-                            <i class="fab fa-figma text-3xl text-pink-500 drop-shadow-[0_0_8px_rgba(236,72,153,0.4)]"></i>
-                        </div>
-                        <span class="font-medium text-sm text-slate-300">Figma</span>
-                    </div>
-                    
-                    <div class="flex flex-col items-center p-6 glass-panel rounded-2xl card-hover text-center">
-                        <div class="w-16 h-16 rounded-full bg-slate-800/50 flex items-center justify-center mb-4 border border-slate-700">
-                            <i class="fas fa-chart-bar text-3xl text-yellow-500 drop-shadow-[0_0_8px_rgba(234,179,8,0.4)]"></i>
-                        </div>
-                        <span class="font-medium text-sm text-slate-300">Power BI</span>
-                    </div>
-
-                    <div class="flex flex-col items-center p-6 glass-panel rounded-2xl card-hover text-center">
-                        <div class="w-16 h-16 rounded-full bg-slate-800/50 flex items-center justify-center mb-4 border border-slate-700">
-                            <i class="fas fa-code text-3xl text-blue-400 drop-shadow-[0_0_8px_rgba(96,165,250,0.4)]"></i>
-                        </div>
-                        <span class="font-medium text-sm text-slate-300">VS Code</span>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-    
-    <!-- Certifications Section -->
-    <section id="certifications" class="py-24 bg-darker relative">
-        <!-- Smooth Radial Glow -->
-        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-4xl bg-glow-primary pointer-events-none opacity-40"></div>
-        
-        <div class="container mx-auto px-6 relative z-10">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">
-                    My <span class="gradient-text">Certifications</span>
-                </h2>
-                <div class="w-16 h-1 bg-secondary mx-auto rounded-full"></div>
-                <p class="text-slate-400 mt-6 max-w-2xl mx-auto">Continuous learning and skill enhancement through industry-recognized platforms.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-
-                <div class="glass-panel p-8 rounded-2xl card-hover text-center border border-slate-700 hover:border-green-500/50 transition-colors">
-                    <div class="bg-green-500/10 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6">
-                        <i class="fab fa-hackerrank text-4xl text-green-500 drop-shadow-[0_0_12px_rgba(34,197,94,0.6)]"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-white">HackerRank</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Programming and problem-solving certifications.</p>
-                </div>
-
-                <div class="glass-panel p-8 rounded-2xl card-hover text-center border border-slate-700 hover:border-red-500/50 transition-colors">
-                    <div class="bg-red-500/10 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6">
-                        <i class="fas fa-graduation-cap text-4xl text-red-500 drop-shadow-[0_0_12px_rgba(239,68,68,0.6)]"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-white">NPTEL</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Technical and computer science certification courses.</p>
-                </div>
-
-                <div class="glass-panel p-8 rounded-2xl card-hover text-center border border-slate-700 hover:border-blue-500/50 transition-colors">
-                    <div class="bg-blue-500/10 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6">
-                        <i class="fas fa-certificate text-4xl text-blue-500 drop-shadow-[0_0_12px_rgba(59,130,246,0.6)]"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-white">Coursera</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Online learning certifications in technology and development.</p>
-                </div>
-
-                <div class="glass-panel p-8 rounded-2xl card-hover text-center border border-slate-700 hover:border-yellow-400/50 transition-colors">
-                    <div class="bg-yellow-400/10 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6">
-                        <i class="fas fa-laptop-code text-4xl text-yellow-400 drop-shadow-[0_0_12px_rgba(250,204,21,0.6)]"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-white">Infosys Springboard</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Programming and professional skill certifications.</p>
-                </div>
-
-                <div class="glass-panel p-8 rounded-2xl card-hover text-center border border-slate-700 hover:border-pink-500/50 transition-colors">
-                    <div class="bg-pink-500/10 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6">
-                        <i class="fas fa-briefcase text-4xl text-pink-500 drop-shadow-[0_0_12px_rgba(236,72,153,0.6)]"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-white">TCS iON</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Industry learning and career development certifications.</p>
-                </div>
-
-                <div class="glass-panel p-8 rounded-2xl card-hover text-center border border-slate-700 hover:border-blue-400/50 transition-colors">
-                    <div class="bg-blue-400/10 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6">
-                        <i class="fab fa-microsoft text-4xl text-blue-400 drop-shadow-[0_0_12px_rgba(96,165,250,0.6)]"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-white">Microsoft</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Technology and productivity certifications.</p>
-                </div>
-
-            </div>
-        </div>
-    </section>
-    
-    <!-- Projects Section -->
-    <section id="projects" class="py-24 bg-dark relative bg-grid">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">Featured <span class="gradient-text">Projects</span></h2>
-                <div class="w-16 h-1 bg-primary mx-auto rounded-full"></div>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
-                <!-- ChefAI Project -->
-                <div class="glass-panel rounded-2xl overflow-hidden card-hover flex flex-col group p-2">
-                    <div class="h-48 overflow-hidden rounded-xl relative">
-                        <div class="absolute inset-0 bg-darker/40 group-hover:bg-transparent transition duration-500 z-10"></div>
-                        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1470&q=80" alt="ChefAI" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
-                    </div>
-                    <div class="p-6 flex flex-col flex-grow">
-                        <h3 class="text-xl font-bold mb-3 text-white group-hover:text-primary transition-colors">ChefAI</h3>
-                        <p class="text-slate-400 mb-6 text-sm flex-grow leading-relaxed">
-                            An AI-powered recipe application. Users input a dish name and servings, and the app uses the Groq API to generate dynamic ingredients and step-by-step instructions.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">Python</span>
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">Streamlit</span>
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">Groq API</span>
-                        </div>
-                        <div class="flex justify-between items-center border-t border-slate-700/50 pt-5">
-                            <a href="https://chefai-cbkgqdxyyr9w4rlukuphu8.streamlit.app/" target="_blank" class="text-primary hover:text-white text-sm font-semibold transition-colors flex items-center">
-                                <i class="fas fa-external-link-alt mr-2"></i> Live Demo
-                            </a>
-                            <a href="https://github.com/Rickshitha2006/ChefAI" target="_blank" class="text-slate-400 hover:text-white text-sm font-semibold transition-colors flex items-center">
-                                <i class="fab fa-github mr-2 text-lg"></i> Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <!-- EduBloom course manangement project-->
-                <div class="glass-panel rounded-2xl overflow-hidden card-hover flex flex-col group p-2">
-                    <div class="h-48 overflow-hidden rounded-xl relative">
-                        <div class="absolute inset-0 bg-darker/40 group-hover:bg-transparent transition duration-500 z-10"></div>
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyl1N0vX9QfQbm36WQCU6_6QvXSIkVolI71csWv5z7BAn2xYUdS70ItJAj&s=10"
-                             alt="EduBloom Course Management System"
-                             class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
-                    </div>
-                
-                    <div class="p-6 flex flex-col flex-grow">
-                        <h3 class="text-xl font-bold mb-3 text-white group-hover:text-primary transition-colors">
-                            EduBloom – Course Management System
-                        </h3>
-                
-                        <p class="text-slate-400 mb-6 text-sm flex-grow leading-relaxed">
-                            A full-stack course management platform that simplifies student enrollment,
-                            course administration, and learning progress tracking through dedicated
-                            student and admin dashboards.
-                        </p>
-                
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">React.js</span>
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">Node.js</span>
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">Express.js</span>
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">MongoDB</span>
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">Socket.IO</span>
-                        </div>
-                
-                        <div class="flex justify-between items-center border-t border-slate-700/50 pt-5">
-                            <a href="https://course-management-system-edubloom.vercel.app/"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               class="text-primary hover:text-white text-sm font-semibold transition-colors flex items-center">
-                                <i class="fas fa-external-link-alt mr-2"></i> Live Demo
-                            </a>
-                
-                            <a href="https://github.com/Rickshitha-coder/course-management-system-edubloom"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               class="text-slate-400 hover:text-white text-sm font-semibold transition-colors flex items-center">
-                                <i class="fab fa-github mr-2 text-lg"></i> Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Internet Plan Advisor Project -->
-                <div class="glass-panel rounded-2xl overflow-hidden card-hover flex flex-col group p-2">
-                    <div class="h-48 overflow-hidden rounded-xl relative">
-                        <div class="absolute inset-0 bg-darker/40 group-hover:bg-transparent transition duration-500 z-10"></div>
-                        <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1470&q=80" alt="Internet Plan Advisor" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
-                    </div>
-                    <div class="p-6 flex flex-col flex-grow">
-                        <h3 class="text-xl font-bold mb-3 text-white group-hover:text-primary transition-colors">Internet Plan Advisor</h3>
-                        <p class="text-slate-400 mb-6 text-sm flex-grow leading-relaxed">
-                            An ML-based recommendation tool that suggests optimal internet plans based on user input for daily usage hours and specific internet requirements.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">Python</span>
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">Machine Learning</span>
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">Streamlit</span>
-                        </div>
-                        <div class="flex justify-between items-center border-t border-slate-700/50 pt-5">
-                            <a href="https://internet-plan-advisor.streamlit.app/" target="_blank" class="text-primary hover:text-white text-sm font-semibold transition-colors flex items-center">
-                                <i class="fas fa-external-link-alt mr-2"></i> Live Demo
-                            </a>
-                            <a href="https://github.com/Rickshitha2006/Internet-Plan-Advisor" target="_blank" class="text-slate-400 hover:text-white text-sm font-semibold transition-colors flex items-center">
-                                <i class="fab fa-github mr-2 text-lg"></i> Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project: Makeup Artist Page -->
-                <div class="glass-panel rounded-2xl overflow-hidden card-hover flex flex-col group p-2">
-                    <div class="h-48 overflow-hidden rounded-xl relative">
-                        <div class="absolute inset-0 bg-darker/40 group-hover:bg-transparent transition duration-500 z-10"></div>
-                        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1470&q=80" alt="Makeup Artist Website" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
-                    </div>
-                    <div class="p-6 flex flex-col flex-grow">
-                        <h3 class="text-xl font-bold mb-3 text-white group-hover:text-primary transition-colors">Makeup Artist Page</h3>
-                        <p class="text-slate-400 mb-6 text-sm flex-grow leading-relaxed">
-                            A modern and attractive makeup artist business website designed to showcase services, portfolios, bookings, and social presence.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">HTML</span>
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">CSS</span>
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">JavaScript</span>
-                        </div>
-                        <div class="flex justify-between items-center border-t border-slate-700/50 pt-5">
-                            <a href="https://rickshitha2006.github.io/Bussiness-Makeup/" target="_blank" class="text-primary hover:text-white text-sm font-semibold transition-colors flex items-center">
-                                <i class="fas fa-external-link-alt mr-2"></i> Live Demo
-                            </a>
-                            <a href="https://github.com/Rickshitha2006/Bussiness-Makeup" target="_blank" class="text-slate-400 hover:text-white text-sm font-semibold transition-colors flex items-center">
-                                <i class="fab fa-github mr-2 text-lg"></i> Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project: CodeCraft Education -->
-                <div class="glass-panel rounded-2xl overflow-hidden card-hover flex flex-col group p-2">
-                    <div class="h-48 overflow-hidden rounded-xl relative">
-                        <div class="absolute inset-0 bg-darker/40 group-hover:bg-transparent transition duration-500 z-10"></div>
-                        <img src="https://t3.ftcdn.net/jpg/02/92/88/72/360_F_292887204_2wH041phSQo70eqaE9GRqFvn5MmQ4B8w.jpg" alt="CodeCraft Education" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
-                    </div>
-                    <div class="p-6 flex flex-col flex-grow">
-                        <h3 class="text-xl font-bold mb-3 text-white group-hover:text-primary transition-colors">CodeCraft Education</h3>
-                        <p class="text-slate-400 mb-6 text-sm flex-grow leading-relaxed">
-                            A beginner-friendly web learning platform created using HTML and CSS. It includes interactive topic sections and clean UI for easy learning.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">HTML</span>
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">CSS</span>
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">AngularJS</span>
-                        </div>
-                        <div class="flex justify-between items-center border-t border-slate-700/50 pt-5">
-                            <a href="https://rickshitha2006.github.io/Front-end-basic/" target="_blank" class="text-primary hover:text-white text-sm font-semibold transition-colors flex items-center">
-                                <i class="fas fa-external-link-alt mr-2"></i> Live Demo
-                            </a>
-                            <a href="https://github.com/Rickshitha2006/Front-end-basic" target="_blank" class="text-slate-400 hover:text-white text-sm font-semibold transition-colors flex items-center">
-                                <i class="fab fa-github mr-2 text-lg"></i> Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Project: Vocabulary Explorer -->
-                <div class="glass-panel rounded-2xl overflow-hidden card-hover flex flex-col group p-2">
-                    <div class="h-48 overflow-hidden rounded-xl relative">
-                        <div class="absolute inset-0 bg-darker/40 group-hover:bg-transparent transition duration-500 z-10"></div>
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbetgEXij8iiVzoCo0G2qMK3zwL_FlBCJ7iA&s" alt="Vocabulary Explorer" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
-                    </div>
-                    <div class="p-6 flex flex-col flex-grow">
-                        <h3 class="text-xl font-bold mb-3 text-white group-hover:text-primary transition-colors">Vocabulary Explorer</h3>
-                        <p class="text-slate-400 mb-6 text-sm flex-grow leading-relaxed">
-                            A simple and effective vocabulary learning tool that lets users explore, memorize, and practice new words with an intuitive interface.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">HTML</span>
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">CSS</span>
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">JavaScript</span>
-                        </div>
-                        <div class="flex justify-between items-center border-t border-slate-700/50 pt-5">
-                            <a href="https://rickshitha2006.github.io/vocabulary-explorer/" target="_blank" class="text-primary hover:text-white text-sm font-semibold transition-colors flex items-center">
-                                <i class="fas fa-external-link-alt mr-2"></i> Live Demo
-                            </a>
-                            <a href="https://github.com/Rickshitha2006/vocabulary-explorer" target="_blank" class="text-slate-400 hover:text-white text-sm font-semibold transition-colors flex items-center">
-                                <i class="fab fa-github mr-2 text-lg"></i> Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Project: Age Calculator -->
-                <div class="glass-panel rounded-2xl overflow-hidden card-hover flex flex-col group p-2">
-                    <div class="h-48 overflow-hidden rounded-xl relative">
-                        <div class="absolute inset-0 bg-darker/40 group-hover:bg-transparent transition duration-500 z-10"></div>
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTtPU9MkBmilTaDdA4kOK_3elY1GH2CKHx4g&s" alt="Age Calculator Website" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
-                    </div>
-                    <div class="p-6 flex flex-col flex-grow">
-                        <h3 class="text-xl font-bold mb-3 text-white group-hover:text-primary transition-colors">Age Calculator</h3>
-                        <p class="text-slate-400 mb-6 text-sm flex-grow leading-relaxed">
-                            A lightweight tool that calculates a user’s exact age in years, months, and days based on their date of birth.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">HTML5</span>
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">CSS3</span>
-                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">JavaScript</span>
-                        </div>
-                        <div class="flex justify-between items-center border-t border-slate-700/50 pt-5">
-                            <a href="https://rickshitha2006.github.io/Age-calculator/" target="_blank" class="text-primary hover:text-white text-sm font-semibold transition-colors flex items-center">
-                                <i class="fas fa-external-link-alt mr-2"></i> Live Demo
-                            </a>
-                            <a href="https://github.com/Rickshitha2006/Age-calculator" target="_blank" class="text-slate-400 hover:text-white text-sm font-semibold transition-colors flex items-center">
-                                <i class="fab fa-github mr-2 text-lg"></i> Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Project: Bloomé Florist E-commerce -->
-<div class="glass-panel rounded-2xl overflow-hidden card-hover flex flex-col group p-2">
-    <div class="h-48 overflow-hidden rounded-xl relative bg-slate-900">
-        <div class="absolute inset-0 bg-darker/40 group-hover:bg-transparent transition duration-500 z-10"></div>
-        <!-- Using object-top to ensure the hero section of the mockup is visible -->
-        <img src="Images/Florist.png" alt="Bloomé Florist E-commerce UI" class="w-full h-full object-cover object-top transform group-hover:scale-110 transition duration-700">
+    <div class="nav-r">
+      <button id="theme" class="icon" aria-label="Toggle dark mode">◐</button>
+      <a href="#contact" class="btn btn-p sm">Let's Talk</a>
+      <button id="burger" class="icon burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
     </div>
-    <div class="p-6 flex flex-col flex-grow">
-        <h3 class="text-xl font-bold mb-3 text-white group-hover:text-primary transition-colors">Bloomé Florist</h3>
-        <p class="text-slate-400 mb-6 text-sm flex-grow leading-relaxed">
-            A visually stunning and user-friendly e-commerce UI design for a premium florist shop. Crafted to enhance the gifting experience with intuitive navigation, elegant product displays, and soft, welcoming aesthetics.
-        </p>
-        <div class="flex flex-wrap gap-2 mb-6">
-            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">Figma</span>
-            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">UI/UX Design</span>
-            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-full text-xs font-semibold">E-commerce</span>
-        </div>
-        <div class="flex justify-between items-center border-t border-slate-700/50 pt-5">
-            <a href="https://www.figma.com/proto/z8Q0dZvM7OzZJ0gNU8eD2z/Florist?node-id=0-1&t=JO6dt6yLXbqvTxC7-1" target="_blank" class="text-primary hover:text-white text-sm font-semibold transition-colors flex items-center">
-                <i class="fab fa-figma mr-2 text-lg"></i> View Prototype
-            </a>
-        </div>
+  </div>
+</header>
+
+<main id="main">
+<section id="home" class="hero">
+  <div class="wrap hero-in">
+    <div class="reveal">
+      <span class="badge"><i class="dot"></i>Available for Freelance Projects</span>
+      <h1><em>Beautiful Websites.</em><br>Built for <em>Growing Businesses.</em></h1>
+      <p class="lead">I'm Rickshitha, a freelance web developer creating modern, responsive and user-friendly websites that help businesses build a strong online presence.</p>
+      <div class="cta">
+        <a href="#contact" class="btn btn-p">Start a Project</a>
+        <a href="#projects" class="btn btn-o">Explore My Work</a>
+        <a href="Resume.pdf" class="link" download>Download Resume ↓</a>
+      </div>
+      <ul class="strip" aria-label="Core skills"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Bootstrap</li><li>Responsive Design</li></ul>
     </div>
-</div>
-            </div>
-            
-            <div class="text-center mt-16">
-                <a href="https://github.com/Rickshitha2006" target="_blank" class="px-8 py-3.5 rounded-full btn-primary font-bold inline-flex items-center text-sm tracking-wide">
-                    View GitHub Profile <i class="fab fa-github ml-2 text-lg"></i>
-                </a>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Services Section -->
-<section id="services" class="py-24 bg-darker relative">
-    <div class="absolute top-0 right-0 w-full md:w-1/2 h-full bg-glow-secondary pointer-events-none opacity-30"></div>
-    <div class="container mx-auto px-6 relative z-10">
-        <div class="text-center mb-16">
-            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">
-                My <span class="gradient-text">Services</span>
-            </h2>
-            <div class="w-16 h-1 bg-secondary mx-auto rounded-full"></div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-
-            <div class="glass-panel p-8 rounded-2xl text-center card-hover border-t-2 border-t-primary border-transparent">
-                <div class="w-16 h-16 mx-auto bg-primary/10 rounded-xl flex items-center justify-center mb-6 transform rotate-3">
-                    <i class="fas fa-code text-3xl text-primary"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-3 text-white">Frontend Development</h3>
-                <p class="text-slate-400 text-sm leading-relaxed">
-                    Modern and responsive website development using HTML, CSS, Bootstrap, and JavaScript.
-                </p>
-            </div>
-
-            <div class="glass-panel p-8 rounded-2xl text-center card-hover border-t-2 border-t-secondary border-transparent">
-                <div class="w-16 h-16 mx-auto bg-secondary/10 rounded-xl flex items-center justify-center mb-6 transform -rotate-3">
-                    <i class="fas fa-mobile-alt text-3xl text-secondary"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-3 text-white">Responsive Design</h3>
-                <p class="text-slate-400 text-sm leading-relaxed">
-                    Mobile-friendly and fully responsive website layouts optimized for all devices and screens.
-                </p>
-            </div>
-
-            <div class="glass-panel p-8 rounded-2xl text-center card-hover border-t-2 border-t-primary border-transparent">
-                <div class="w-16 h-16 mx-auto bg-primary/10 rounded-xl flex items-center justify-center mb-6 transform rotate-3">
-                    <i class="fas fa-bug text-3xl text-primary"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-3 text-white">Website Testing</h3>
-                <p class="text-slate-400 text-sm leading-relaxed">
-                    Testing websites for responsiveness, UI issues, accessibility and smooth user experience.
-                </p>
-            </div>
-
-            <div class="glass-panel p-8 rounded-2xl text-center card-hover border-t-2 border-t-secondary border-transparent">
-                <div class="w-16 h-16 mx-auto bg-secondary/10 rounded-xl flex items-center justify-center mb-6 transform -rotate-3">
-                    <i class="fas fa-palette text-3xl text-secondary"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-3 text-white">UI Design</h3>
-                <p class="text-slate-400 text-sm leading-relaxed">
-                    Creating clean, attractive, modern and highly user-friendly interfaces to engage your audience.
-                </p>
-            </div>
-
-        </div>
+    <div class="hero-vis reveal">
+      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>rickshitha.studio</span></div>
+        <img src="Images/Rickshitha.jpg" width="520" height="560" alt="Portrait of Rickshitha A., freelance web developer">
+      </div>
+      <div class="float f1">Mobile-first</div><div class="float f2">Clean UI</div>
     </div>
+  </div>
 </section>
-    
-    <!-- Contact Section -->
-    <section id="contact" class="py-24 bg-dark relative bg-grid">
-        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-5xl bg-glow-primary pointer-events-none opacity-20"></div>
-        <div class="container mx-auto px-6 max-w-6xl relative z-10">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">Get In <span class="gradient-text">Touch</span></h2>
-                <div class="w-16 h-1 bg-primary mx-auto rounded-full"></div>
-            </div>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-                <div class="glass-panel p-8 md:p-12 rounded-3xl border border-slate-700/50">
-                    <h3 class="text-2xl font-bold mb-6 text-white">Contact Information</h3>
-                    <p class="text-slate-400 mb-10 leading-relaxed text-lg">
-                        Feel free to reach out to me for any questions or opportunities. 
-                        I'm always open to discussing new projects, creative ideas or opportunities to be part of your vision.
-                    </p>
-                    
-                    <div class="space-y-8">
-                        <div class="flex items-center group">
-                            <div class="w-14 h-14 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center mr-6 group-hover:border-primary group-hover:bg-primary/10 transition-colors">
-                                <i class="fas fa-map-marker-alt text-primary text-xl"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-slate-200 mb-1">Location</h4>
-                                <p class="text-slate-400 text-sm">Chengalpattu, TamilNadu</p>
-                            </div>
-                        </div>
-                        
-                        <div class="flex items-center group">
-                            <div class="w-14 h-14 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center mr-6 group-hover:border-primary group-hover:bg-primary/10 transition-colors">
-                                <i class="fas fa-envelope text-primary text-xl"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-slate-200 mb-1">Email</h4>
-                                <p class="text-slate-400 text-sm break-all">rickshithaanandakumar@gmail.com</p>
-                            </div>
-                        </div>
-                        
-                        <div class="flex items-center group">
-                            <div class="w-14 h-14 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center mr-6 group-hover:border-primary group-hover:bg-primary/10 transition-colors">
-                                <i class="fas fa-phone-alt text-primary text-xl"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-slate-200 mb-1">Phone</h4>
-                                <p class="text-slate-400 text-sm">+91 9094563354</p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="mt-12 pt-8 border-t border-slate-700/50">
-                        <h4 class="font-bold mb-6 text-white">Social Profiles</h4>
-                        <div class="flex space-x-5">
-                            <a href="https://github.com/Rickshitha2006" target="_blank" class="social-icon w-12 h-12 flex items-center justify-center rounded-full bg-slate-800 border border-slate-700 hover:bg-primary hover:border-primary text-slate-300 hover:text-white">
-                                <i class="fab fa-github text-xl"></i>
-                            </a>
-                            <a href="https://www.linkedin.com/in/rickshithaanandakumar" target="_blank" class="social-icon w-12 h-12 flex items-center justify-center rounded-full bg-slate-800 border border-slate-700 hover:bg-blue-600 hover:border-blue-600 text-slate-300 hover:text-white">
-                                <i class="fab fa-linkedin-in text-xl"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="glass-panel p-8 md:p-12 rounded-3xl border border-slate-700/50">
-                    <h3 class="text-2xl font-bold mb-8 text-white">Send Me a Message</h3>
-                    <form class="space-y-6" action="https://mail.google.com/mail/?view=cm&fs=1&to=rickshithaanandakumarsmart@gmail.com" target="_blank" method="post" enctype="text/plain">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div>
-                                <label for="name" class="block mb-2 text-sm font-medium text-slate-300">Your Name</label>
-                                <input type="text" id="name" name="Name" class="w-full px-5 py-3.5 rounded-xl contact-input text-white focus:outline-none" required placeholder="John Doe">
-                            </div>
-                            <div>
-                                <label for="email" class="block mb-2 text-sm font-medium text-slate-300">Your Email</label>
-                                <input type="email" id="email" name="Email" class="w-full px-5 py-3.5 rounded-xl contact-input text-white focus:outline-none" required placeholder="john@example.com">
-                            </div>
-                        </div>
-                        <div>
-                            <label for="subject" class="block mb-2 text-sm font-medium text-slate-300">Subject</label>
-                            <input type="text" id="subject" name="Subject" class="w-full px-5 py-3.5 rounded-xl contact-input text-white focus:outline-none" required placeholder="How can we help?">
-                        </div>
-                        <div>
-                            <label for="message" class="block mb-2 text-sm font-medium text-slate-300">Message</label>
-                            <textarea id="message" name="Message" rows="5" class="w-full px-5 py-3.5 rounded-xl contact-input text-white focus:outline-none resize-none" required placeholder="Your message here..."></textarea>
-                        </div>
-                        <button type="submit" class="px-8 py-4 rounded-xl btn-primary font-bold w-full text-sm tracking-wide shadow-[0_0_20px_rgba(14,165,233,0.3)] mt-4">
-                            Send Message <i class="fas fa-paper-plane ml-2"></i>
-                        </button>
-                    </form>
-                </div>
 
-            </div>
-        </div>
-    </section>
-    
-    <!-- Footer -->
-    <footer class="bg-darker py-10 border-t border-slate-800/50 relative z-10">
-        <div class="container mx-auto px-6">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
-                <div class="text-center md:text-left">
-                    <a href="#" class="text-2xl font-bold tracking-tight text-white block mb-2"><span class="text-primary">R</span>ickshitha.</a>
-                    <p class="text-slate-500 text-sm">© 2026 Rickshitha. All rights reserved.</p>
-                </div>
-                
-                <div class="flex space-x-4">
-                    <a href="https://github.com/Rickshitha2006" target="_blank" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-slate-400 hover:text-white hover:border-primary transition-colors">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/rickshithaanandakumar" target="_blank" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-slate-400 hover:text-white hover:border-blue-500 transition-colors">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </footer>
-    
-    <!-- Back to Top Button -->
-    <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 btn-primary rounded-full flex items-center justify-center text-white shadow-[0_0_15px_rgba(14,165,233,0.5)] opacity-0 translate-y-10 transition-all duration-300 z-50 pointer-events-none">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-    
-    <script>
-        window.addEventListener('load', () => {
-            const loader = document.getElementById('loader');
-            setTimeout(() => {
-                loader.style.opacity = '0';
-                setTimeout(() => {
-                    loader.style.display = 'none';
-                }, 500);
-            }, 500);
-        });
+<section id="about" class="sec">
+  <div class="wrap about">
+    <div class="reveal"><img src="Images/rickshitha1.jpg" loading="lazy" width="480" height="520" alt="Rickshitha working on web projects" class="ab-img"></div>
+    <div class="reveal">
+      <p class="eyebrow">About</p>
+      <h2>More Than Just Websites. I Build <em>Digital Experiences.</em></h2>
+      <p>I'm Rickshitha A., a Computer Science student specializing in Artificial Intelligence and an aspiring freelance web developer based in Tamil Nadu, India.</p>
+      <p>I enjoy transforming ideas into functional, attractive and user-friendly websites. My focus is on responsive business websites, modern landing pages and improving existing websites through thoughtful design and development.</p>
+      <p>I believe every business deserves a professional online presence, regardless of its size.</p>
+      <ul class="facts"><li><b>Location</b>Tamil Nadu, India</li><li><b>Interests</b>Web development, AI, UI design</li><li><b>Availability</b>Open for freelance work</li></ul>
+      <h3>Education</h3>
+      <ul class="edu">
+        <li><b>B.Sc Computer Science with Artificial Intelligence</b><span>Shrimathi Devkunvar Nanalal Bhatt Vaishnav College for Women · 2024 – Present</span></li>
+        <li><b>HSC – Computer Science</b><span>Sivananda Saraswathi Matric HR Sec School · 2023 – 2024 · 85.33%</span></li>
+        <li><b>SSLC</b><span>Sivananda Saraswathi Matric HR Sec School · 2021 – 2022 · 83%</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-        // Mobile menu toggle
-        const menuToggle = document.getElementById('menu-toggle');
-        const mobileMenu = document.getElementById('mobile-menu');
-        
-        menuToggle.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        
-        // Smooth scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                const targetElement = document.querySelector(targetId);
-                
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                    
-                    if (!mobileMenu.classList.contains('hidden')) {
-                        mobileMenu.classList.add('hidden');
-                    }
-                    
-                    document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
-                    this.classList.add('active');
-                }
-            });
-        });
-        
-        // Active link & Back to top button
-        window.addEventListener('scroll', () => {
-            const scrollPosition = window.scrollY;
-            
-            document.querySelectorAll('section').forEach(section => {
-                const sectionTop = section.offsetTop - 100;
-                const sectionHeight = section.offsetHeight;
-                const sectionId = section.getAttribute('id');
-                
-                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                    document.querySelectorAll('.nav-link').forEach(link => {
-                        link.classList.remove('active');
-                        if (link.getAttribute('href') === `#${sectionId}`) {
-                            link.classList.add('active');
-                        }
-                    });
-                }
-            });
-            
-            const backToTopButton = document.getElementById('back-to-top');
-            if (scrollPosition > 300) {
-                backToTopButton.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
-                backToTopButton.classList.add('opacity-100', 'translate-y-0');
-            } else {
-                backToTopButton.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
-                backToTopButton.classList.remove('opacity-100', 'translate-y-0');
-            }
-        });
-        
-        document.getElementById('back-to-top').addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-        
-        // Skill bars animation
-        const animateSkillBars = () => {
-            const skillBars = document.querySelectorAll('.skill-progress');
-            const skillsSection = document.getElementById('skills');
-            
-            if (skillsSection && window.scrollY > skillsSection.offsetTop - window.innerHeight + 200) {
-                skillBars.forEach(bar => {
-                    const targetWidth = bar.style.width;
-                    bar.style.width = '0';
-                    setTimeout(() => { bar.style.width = targetWidth; }, 100);
-                });
-                window.removeEventListener('scroll', animateSkillBars);
-            }
-        };
-        window.addEventListener('scroll', animateSkillBars);
-    </script>
+<section id="services" class="sec alt">
+  <div class="wrap">
+    <div class="head reveal"><p class="eyebrow">Freelance Services</p><h2>What I can build for you</h2></div>
+    <div class="grid3">
+      <article class="card svc reveal"><span class="num">01</span><h3>Website Development</h3>
+        <p>Professional websites designed to represent your business, showcase your services and create a strong online presence.</p>
+        <ul><li>Business websites</li><li>Personal portfolio websites</li><li>Multi-page websites</li><li>Service-based websites</li><li>Responsive development</li><li>Contact and enquiry sections</li><li>Basic SEO-friendly structure</li></ul>
+        <p class="tech">HTML · CSS · JavaScript · Bootstrap</p>
+        <button class="btn btn-p pick" data-service="Website Development">Discuss Website Development</button><a class="wa" data-wa="website development" href="#">WhatsApp</a></article>
+      <article class="card svc reveal"><span class="num">02</span><h3>Website Redesign</h3>
+        <p>Transform an outdated website into a modern, attractive and mobile-friendly experience.</p>
+        <ul><li>Modern UI improvements</li><li>Responsive layout improvements</li><li>Navigation improvements</li><li>Typography and colour improvements</li><li>Frontend bug fixing</li><li>Performance improvements</li><li>Cross-device testing</li></ul>
+        <p class="tech">Review · Redesign · Test</p>
+        <button class="btn btn-p pick" data-service="Website Redesign">Redesign My Website</button><a class="wa" data-wa="website redesign" href="#">WhatsApp</a></article>
+      <article class="card svc reveal"><span class="num">03</span><h3>Landing Page Creation</h3>
+        <p>Beautiful and conversion-focused landing pages designed to promote products, services and business campaigns.</p>
+        <ul><li>Product landing pages</li><li>Business promotional pages</li><li>Event landing pages</li><li>Lead generation layouts</li><li>Call-to-action sections</li><li>Responsive design</li><li>Contact integration</li></ul>
+        <p class="tech">Design · Build · Launch</p>
+        <button class="btn btn-p pick" data-service="Landing Page Creation">Create My Landing Page</button><a class="wa" data-wa="a landing page" href="#">WhatsApp</a></article>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="sec">
+  <div class="wrap">
+    <div class="head reveal"><p class="eyebrow">Pricing</p><h2>Simple introductory pricing</h2>
+      <div class="cur" role="group" aria-label="Currency"><button class="on" data-cur="INR">₹ INR</button><button data-cur="USD">$ USD</button></div></div>
+    <div class="grid3" id="pricing-grid"></div>
+    <p class="note reveal">Prices are introductory starting rates. Final pricing depends on your requirements and scope. Revisions are agreed per project. Domain, hosting and third-party services are separate costs and are not included.</p>
+    <div class="quote reveal"><p>Need something more specific? Let's discuss your project and create a package that suits your requirements.</p><button class="btn btn-p pick" data-service="Other">Request Custom Quote</button></div>
+  </div>
+</section>
+
+<section id="projects" class="sec alt">
+  <div class="wrap">
+    <div class="head reveal"><p class="eyebrow">Selected Work</p><h2>Featured projects</h2>
+      <p class="muted">These are personal and academic projects, not paid client work.</p></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+    <div class="grid3" id="project-grid"></div>
+  </div>
+</section>
+
+<section id="process" class="sec">
+  <div class="wrap">
+    <div class="head reveal"><p class="eyebrow">How I Work</p><h2>A simple four-step process</h2></div>
+    <ol class="steps">
+      <li class="reveal"><b>01</b><h3>Discovery</h3><p>Understand the business, goals, target audience and website requirements.</p></li>
+      <li class="reveal"><b>02</b><h3>Design</h3><p>Prepare the website structure, layout, visual direction and responsive design.</p></li>
+      <li class="reveal"><b>03</b><h3>Development</h3><p>Build the website using suitable technologies and test the functionality.</p></li>
+      <li class="reveal"><b>04</b><h3>Delivery</h3><p>Review the final website, make agreed revisions and provide the completed project.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <div class="head reveal"><p class="eyebrow">Why Work With Me</p><h2>Practical, careful, clear</h2></div>
+    <div class="grid4">
+      <div class="card mini reveal"><h3>Mobile-first</h3><p>Layouts built for small screens first, then scaled up.</p></div>
+      <div class="card mini reveal"><h3>Clean interfaces</h3><p>User-friendly design with attention to detail.</p></div>
+      <div class="card mini reveal"><h3>Clear communication</h3><p>Straightforward updates through the project.</p></div>
+      <div class="card mini reveal"><h3>Customised solutions</h3><p>Focused on your practical business needs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="sec">
+  <div class="wrap">
+    <div class="head reveal"><p class="eyebrow">Experience</p><h2>Internships</h2></div>
+    <div class="tl">
+      <article class="card reveal"><div class="tl-h"><h3>Data Visualization Intern</h3><span class="status">COMPLETED</span></div>
+        <p class="meta">Infosys Springboard Virtual Internship 7.0 · July 15, 2026 – September 20, 2026 · Remote / Virtual</p>
+        <p>Successfully completed the Infosys Springboard Virtual Internship 7.0 in Data Visualization from July 15, 2026 to September 20, 2026. The internship provided practical exposure to data visualization concepts, data interpretation and presenting information through meaningful visual representations.</p></article>
+      <article class="card reveal"><div class="tl-h"><h3>AI Web Development Intern</h3><span class="status">Completed</span></div>
+        <p class="meta">InAmigos Foundation · July 8, 2026 – July 24, 2026 · Remote</p>
+        <p>Worked on AI-based web development, integrating artificial intelligence concepts into web applications and improving user experiences.</p></article>
+      <article class="card reveal"><div class="tl-h"><h3>Frontend Developer Intern</h3><span class="status">Completed</span></div>
+        <p class="meta">Codeship Private Limited · May 2026 – June 2026 · West Mambalam, Chennai</p>
+        <p>Worked on responsive website development, frontend implementation, UI improvements and website testing using HTML, CSS, Bootstrap and JavaScript.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="sec alt">
+  <div class="wrap">
+    <div class="head reveal"><p class="eyebrow">Toolkit</p><h2>Technologies I work with</h2></div>
+    <div class="grid3">
+      <div class="card reveal"><h3>Frontend</h3><p class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Bootstrap</span></p></div>
+      <div class="card reveal"><h3>Programming</h3><p class="chips"><span>Python</span><span>Java</span><span>SQL</span></p></div>
+      <div class="card reveal"><h3>Tools</h3><p class="chips"><span>Git</span><span>GitHub</span><span>VS Code</span><span>Figma</span><span>Power BI</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications" class="sec">
+  <div class="wrap">
+    <div class="head reveal"><p class="eyebrow">Achievements</p><h2>Certifications &amp; learning</h2></div>
+    <div class="scroller">
+      <div class="card mini reveal"><h3>Infosys Springboard</h3><p>Virtual Internship 7.0 in Data Visualization, completed.</p></div>
+      <div class="card mini reveal"><h3>Microsoft AI Tour</h3><p>Participation, Bengaluru.</p></div>
+      <div class="card mini reveal"><h3>HackerRank</h3><p>Programming and problem-solving certifications.</p></div>
+      <div class="card mini reveal"><h3>NPTEL</h3><p>Technical and computer science courses.</p></div>
+      <div class="card mini reveal"><h3>Coursera</h3><p>Online technology and development courses.</p></div>
+      <div class="card mini reveal"><h3>TCS iON</h3><p>Industry learning and career development.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="testimonials">
+  <div class="wrap">
+    <div class="head reveal"><p class="eyebrow">Testimonials</p><h2>Your Experience Could Be Featured Here</h2></div>
+    <div class="grid3" id="testimonial-grid"></div>
+  </div>
+</section>
+
+<section id="faq" class="sec">
+  <div class="wrap narrow">
+    <div class="head reveal"><p class="eyebrow">FAQ</p><h2>Common questions</h2></div>
+    <div id="faq-list"></div>
+  </div>
+</section>
+
+<section id="contact" class="sec alt">
+  <div class="wrap contact">
+    <div class="reveal">
+      <p class="eyebrow">Contact</p><h2>Start your project</h2>
+      <p>Tell me about your idea. I'll reply with next steps and an estimate based on your requirements.</p>
+      <ul class="clist">
+        <li><b>Email</b><a href="mailto:rickshithaanandakumar@gmail.com">rickshithaanandakumar@gmail.com</a></li>
+        <li><b>WhatsApp</b><a data-wa="a website development project" href="#">+91 90945 63354</a></li>
+        <li><b>GitHub</b><a href="https://github.com/Rickshitha2006" target="_blank" rel="noopener">Rickshitha2006</a></li>
+        <li><b>LinkedIn</b><a href="https://www.linkedin.com/in/rickshithaanandakumar" target="_blank" rel="noopener">rickshithaanandakumar</a></li>
+        <li><b>Location</b>Tamil Nadu, India</li>
+      </ul>
+    </div>
+    <form id="enquiry" class="card reveal" novalidate>
+      <div class="row"><label>Full Name *<input name="name" required autocomplete="name"></label><label>Email Address *<input name="email" type="email" required autocomplete="email"></label></div>
+      <div class="row"><label>Business Name (Optional)<input name="business"></label><label>Country *<input name="country" required autocomplete="country-name"></label></div>
+      <div class="row"><label>Preferred Service *<select name="service" id="service" required><option value="">Select…</option><option>Website Development</option><option>Website Redesign</option><option>Landing Page Creation</option><option>Custom Web Application</option><option>Other</option></select></label>
+      <label>Website Type<input name="type" placeholder="e.g. salon, tuition centre, portfolio"></label></div>
+      <label>Project Description *<textarea name="description" rows="4" required minlength="20"></textarea></label>
+      <div class="row"><label>Budget Range *<select name="budget" required><option value="">Select…</option><option>Below ₹2,000</option><option>₹2,000 – ₹5,000</option><option>₹5,000 – ₹10,000</option><option>₹10,000 – ₹20,000</option><option>Above ₹20,000</option><option>Discuss My Budget</option></select></label>
+      <label>Expected Timeline<input name="timeline" placeholder="e.g. 2 weeks"></label></div>
+      <label>Existing Website URL (Optional)<input name="url" type="url" placeholder="https://"></label>
+      <label>Additional Requirements<textarea name="extra" rows="2"></textarea></label>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <div class="cta"><button class="btn btn-p" type="submit">Send Enquiry</button><button class="btn btn-o" type="button" id="wa-form">Send via WhatsApp</button></div>
+      <p id="form-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><a href="#home" class="brand">RICKSHITHA.<small>WEB STUDIO</small></a><p>Creative Websites. Meaningful Digital Experiences.</p></div>
+    <div><h4>Navigate</h4><a href="#about">About</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
+    <div><h4>Services</h4><a href="#services">Website Development</a><a href="#services">Website Redesign</a><a href="#services">Landing Pages</a></div>
+    <div><h4>Connect</h4><a href="https://github.com/Rickshitha2006" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/rickshithaanandakumar" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:rickshithaanandakumar@gmail.com">Email</a><a data-wa="a website development project" href="#">WhatsApp</a></div>
+  </div>
+  <p class="copy">© 2026 Rickshitha Web Studio. All rights reserved.</p>
+</footer>
+
+<a class="wa-float" data-wa="a website development project" href="#" aria-label="Chat on WhatsApp">WhatsApp</a>
+<button id="top" class="icon" aria-label="Back to top">↑</button>
+<script src="js/main.js"></script>
 </body>
 </html>
